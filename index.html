@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aryan Malik | Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Aryan Malik — a passionate Full Stack Developer specializing in React, Node.js, TypeScript, and building real-world web applications.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23667eea'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23fff' font-family='system-ui' font-weight='800'>A</text></svg>">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-letters">
+        <span>A</span><span>R</span><span>Y</span><span>A</span><span>N</span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-logo">AM</div>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      Open to work
+    </div>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero" id="home">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+
+      <div class="hero-content">
+        <div class="hero-tag reveal-up">
+          <span class="tag-dot"></span>
+          Born January 23, 2006 · India
+        </div>
+
+        <h1 class="hero-name reveal-up">
+          <span class="line">ARYAN</span>
+          <span class="line outline-text">MALIK</span>
+        </h1>
+
+        <div class="hero-role reveal-up">
+          <span class="role-icon">⚡</span>
+          <span id="typewriter"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-desc reveal-up">
+          A passionate developer crafting high-quality web experiences with modern tech.
+          From fintech dashboards to AI-powered tools — I build things that matter.
+        </p>
+
+        <div class="hero-cta reveal-up">
+          <a href="#projects" class="btn btn-primary" id="viewWork">
+            <span>View My Work</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://github.com/aryy005" target="_blank" rel="noopener" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Age Counter -->
+        <div class="age-counter reveal-up">
+          <div class="age-label">Age</div>
+          <div class="age-digits">
+            <div class="digit-group">
+              <span class="digit-val" id="ageYears">00</span>
+              <span class="digit-lbl">yrs</span>
+            </div>
+            <div class="digit-sep">:</div>
+            <div class="digit-group">
+              <span class="digit-val" id="ageMonths">00</span>
+              <span class="digit-lbl">mo</span>
+            </div>
+            <div class="digit-sep">:</div>
+            <div class="digit-group">
+              <span class="digit-val" id="ageDays">00</span>
+              <span class="digit-lbl">d</span>
+            </div>
+            <div class="digit-sep">:</div>
+            <div class="digit-group">
+              <span class="digit-val" id="ageHours">00</span>
+              <span class="digit-lbl">h</span>
+            </div>
+            <div class="digit-sep">:</div>
+            <div class="digit-group">
+              <span class="digit-val" id="ageSeconds">00</span>
+              <span class="digit-lbl">s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ MARQUEE ═══════════ -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span>REACT</span><span>·</span>
+        <span>TYPESCRIPT</span><span>·</span>
+        <span>NODE.JS</span><span>·</span>
+        <span>NEXT.JS</span><span>·</span>
+        <span>JAVASCRIPT</span><span>·</span>
+        <span>FULL STACK</span><span>·</span>
+        <span>PROBLEM SOLVER</span><span>·</span>
+        <span>SQL</span><span>·</span>
+        <span>REACT</span><span>·</span>
+        <span>TYPESCRIPT</span><span>·</span>
+        <span>NODE.JS</span><span>·</span>
+        <span>NEXT.JS</span><span>·</span>
+        <span>JAVASCRIPT</span><span>·</span>
+        <span>FULL STACK</span><span>·</span>
+        <span>PROBLEM SOLVER</span><span>·</span>
+        <span>SQL</span><span>·</span>
+      </div>
+    </div>
+
+    <!-- ═══════════ ABOUT ═══════════ -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-tag reveal-up">ABOUT_ME</div>
+        <h2 class="section-title reveal-up">
+          Turning ideas into<br>
+          <span class="gradient-text">digital reality.</span>
+        </h2>
+
+        <div class="about-grid">
+          <div class="about-card card-dark reveal-left">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <h3>Who I Am</h3>
+            <p>A 19-year-old full stack developer from India with a deep passion for building robust, scalable web applications. I love solving real-world problems through elegant code and clean architecture.</p>
+          </div>
+
+          <div class="about-card card-glass reveal-up" style="animation-delay:0.1s">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <h3>What I Build</h3>
+            <p>From AI-powered spend auditors to fintech dashboards, rent management systems to movie booking platforms — I build complete, production-grade solutions from frontend to backend.</p>
+          </div>
+
+          <div class="about-card card-accent reveal-right">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3>My Mission</h3>
+            <p>To continually learn, build, and ship. I believe in writing clean code, designing intuitive UIs, and always pushing the limits of what's possible in web development.</p>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="about-stats reveal-up">
+            <div class="stat-item">
+              <div class="stat-number" id="repoCount">13</div>
+              <div class="stat-label">Public Repos</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">5+</div>
+              <div class="stat-label">Live Projects</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Languages Used</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">Ideas in Queue</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SKILLS ═══════════ -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-tag reveal-up">SKILLS</div>
+        <h2 class="section-title reveal-up">
+          Technologies I<br>
+          <span class="gradient-text">work with.</span>
+        </h2>
+
+        <div class="skills-grid">
+          <div class="skill-category reveal-up">
+            <div class="skill-cat-header">
+              <span class="skill-cat-icon">🖥️</span>
+              <h3>Frontend</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Next.js</span>
+              <span class="skill-tag">TypeScript</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal-up" style="animation-delay:0.1s">
+            <div class="skill-cat-header">
+              <span class="skill-cat-icon">⚙️</span>
+              <h3>Backend</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express.js</span>
+              <span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Firebase</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">AWS EC2</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal-up" style="animation-delay:0.2s">
+            <div class="skill-cat-header">
+              <span class="skill-cat-icon">☁️</span>
+              <h3>DevOps & Cloud</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">AWS EC2</span>
+              <span class="skill-tag">CI / CD</span>
+              <span class="skill-tag">Vercel</span>
+              <span class="skill-tag">Render</span>
+              <span class="skill-tag">GitHub Actions</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal-up" style="animation-delay:0.25s">
+            <div class="skill-cat-header">
+              <span class="skill-cat-icon">🛠️</span>
+              <h3>Tools</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">npm / yarn</span>
+              <span class="skill-tag">Vite</span>
+              <span class="skill-tag">Postman</span>
+            </div>
+          </div>
+
+          <div class="skill-category reveal-up" style="animation-delay:0.35s">
+            <div class="skill-cat-header">
+              <span class="skill-cat-icon">🤖</span>
+              <h3>Emerging Tech</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">AI Integration</span>
+              <span class="skill-tag">LLM APIs</span>
+              <span class="skill-tag">Data Analytics</span>
+              <span class="skill-tag">Chart.js</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proficiency Bars -->
+        <div class="proficiency-bars reveal-up">
+          <h3 class="bars-title">Core Proficiency</h3>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>JavaScript / TypeScript</span>
+              <span>90%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-width="90"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>React / Next.js</span>
+              <span>85%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-width="85"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>Node.js / REST APIs</span>
+              <span>80%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>Databases (SQL)</span>
+              <span>75%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-width="75"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>UI / UX Design</span>
+              <span>70%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-width="70"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PROJECTS ═══════════ -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-tag reveal-up">PROJECTS</div>
+        <h2 class="section-title reveal-up">
+          Things I've<br>
+          <span class="gradient-text">built & shipped.</span>
+        </h2>
+
+        <div class="projects-grid">
+
+          <!-- AI Spend Audit -->
+          <div class="project-card featured reveal-up">
+            <div class="project-header">
+              <div class="project-icon">🤖</div>
+              <div class="project-links">
+                <a href="https://github.com/aryy005/ai-spend-audit" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="project-badge">Featured</div>
+            <h3 class="project-title">AI Spend Audit</h3>
+            <p class="project-desc">An AI-powered financial auditing tool that analyzes spending patterns, generates intelligent insights, and helps users optimize their budgets using LLM integration.</p>
+            <div class="project-tech">
+              <span>TypeScript</span>
+              <span>AI/LLM</span>
+              <span>React</span>
+              <span>Analytics</span>
+            </div>
+          </div>
+
+          <!-- Duty Leave -->
+          <div class="project-card reveal-up" style="animation-delay:0.1s">
+            <div class="project-header">
+              <div class="project-icon">📋</div>
+              <div class="project-links">
+                <a href="https://duty-leave.vercel.app" target="_blank" rel="noopener" class="proj-link" title="Live">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+                <a href="https://github.com/aryy005/Duty-leave" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Duty Leave Manager</h3>
+            <p class="project-desc">A comprehensive duty leave management system for organizations — track, approve, and manage employee leave requests with a clean, intuitive interface.</p>
+            <div class="project-tech">
+              <span>TypeScript</span>
+              <span>React</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+
+          <!-- Rent Manager -->
+          <div class="project-card reveal-up" style="animation-delay:0.15s">
+            <div class="project-header">
+              <div class="project-icon">🏠</div>
+              <div class="project-links">
+                <a href="https://rent-manager-ivory.vercel.app" target="_blank" rel="noopener" class="proj-link" title="Live">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+                <a href="https://github.com/aryy005/rent-manager" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Rent Manager</h3>
+            <p class="project-desc">A full-featured property and rent management application for landlords to track tenants, payments, and lease agreements all in one place.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>React</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+
+          <!-- Online Movie Booking -->
+          <div class="project-card reveal-up" style="animation-delay:0.2s">
+            <div class="project-header">
+              <div class="project-icon">🎬</div>
+              <div class="project-links">
+                <a href="https://github.com/aryy005/Online-Movie-Booking-System" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Online Movie Booking</h3>
+            <p class="project-desc">A complete cinema ticket booking system with seat selection, movie browsing, and secure checkout — bringing the full theatre experience online.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>React</span>
+              <span>Node.js</span>
+            </div>
+          </div>
+
+          <!-- Finance Dashboard -->
+          <div class="project-card reveal-up" style="animation-delay:0.25s">
+            <div class="project-header">
+              <div class="project-icon">📊</div>
+              <div class="project-links">
+                <a href="https://finance-dashboard-tawny-chi.vercel.app" target="_blank" rel="noopener" class="proj-link" title="Live">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+                <a href="https://github.com/aryy005/finance-dashboard" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Finance Dashboard</h3>
+            <p class="project-desc">A beautiful analytics dashboard with real-time charts, expense tracking, and financial insights — designed to make personal finance management a delight.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>Charts</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+
+          <!-- Local Service App -->
+          <div class="project-card reveal-up" style="animation-delay:0.3s">
+            <div class="project-header">
+              <div class="project-icon">🔧</div>
+              <div class="project-links">
+                <a href="https://local-service-app-ten.vercel.app" target="_blank" rel="noopener" class="proj-link" title="Live">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+                <a href="https://github.com/aryy005/local-service-app" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Local Service App</h3>
+            <p class="project-desc">A marketplace platform connecting local service providers with customers — book plumbers, electricians, and more from your neighbourhood.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>React</span>
+              <span>Maps API</span>
+            </div>
+          </div>
+
+          <!-- Budget Box -->
+          <div class="project-card reveal-up" style="animation-delay:0.35s">
+            <div class="project-header">
+              <div class="project-icon">💰</div>
+              <div class="project-links">
+                <a href="https://budget-box-indol.vercel.app" target="_blank" rel="noopener" class="proj-link" title="Live">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                </a>
+                <a href="https://github.com/aryy005/budget-box" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Budget Box</h3>
+            <p class="project-desc">A smart budgeting application with category-based expense tracking, visual summaries, and savings goal management built with TypeScript.</p>
+            <div class="project-tech">
+              <span>TypeScript</span>
+              <span>React</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+
+          <!-- Smart Bank -->
+          <div class="project-card reveal-up" style="animation-delay:0.4s">
+            <div class="project-header">
+              <div class="project-icon">🏦</div>
+              <div class="project-links">
+                <a href="https://github.com/aryy005/Smart-Bank" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Smart Bank</h3>
+            <p class="project-desc">A digital banking interface with account management, transaction history, and financial health insights — inspired by modern neobank UX patterns.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>React</span>
+              <span>FinTech</span>
+            </div>
+          </div>
+
+          <!-- CipherSchools -->
+          <div class="project-card reveal-up" style="animation-delay:0.45s">
+            <div class="project-header">
+              <div class="project-icon">🗄️</div>
+              <div class="project-links">
+                <a href="https://github.com/aryy005/-CipherSchools" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">CipherSQL Studio</h3>
+            <p class="project-desc">A visual SQL studio tool for writing, testing, and optimizing database queries — bridging the gap between raw SQL and intuitive data exploration.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>SQL</span>
+              <span>Database</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="projects-cta reveal-up">
+          <a href="https://github.com/aryy005" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>View All on GitHub</span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-tag reveal-up">CONTACT</div>
+        <h2 class="section-title reveal-up">
+          Let's build something<br>
+          <span class="gradient-text">amazing together.</span>
+        </h2>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal-left">
+            <p class="contact-text">
+              Whether you have a project idea, a collaboration opportunity, or just want to chat about tech — I'm always open to a conversation.
+            </p>
+
+            <div class="contact-links">
+              <a href="https://github.com/aryy005" target="_blank" rel="noopener" class="contact-link-item">
+                <div class="contact-link-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </div>
+                <div>
+                  <div class="contact-link-label">GitHub</div>
+                  <div class="contact-link-val">@aryy005</div>
+                </div>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+
+              <a href="mailto:malikaryan2322@gmail.com" class="contact-link-item">
+                <div class="contact-link-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="contact-link-label">Email</div>
+                  <div class="contact-link-val">malikaryan2322@gmail.com</div>
+                </div>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal-right">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="nameInput">Your Name</label>
+                <input type="text" id="nameInput" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="emailInput">Email Address</label>
+                <input type="email" id="emailInput" placeholder="john@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="msgInput">Message</label>
+                <textarea id="msgInput" rows="5" placeholder="Tell me about your project..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary form-btn" id="sendBtn">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+              <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you soon.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">AM</div>
+      <p class="footer-copy">© 2026 Aryan Malik. Built with 💜 and clean code.</p>
+      <a href="https://github.com/aryy005" target="_blank" rel="noopener" class="footer-github">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
